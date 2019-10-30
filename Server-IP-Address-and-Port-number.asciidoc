@@ -1,0 +1,7 @@
+Server IP Address and Port number
+Username and Password
+A folder under name “Uploaded_Files” with read, write and execute permissions
+A folder under name “SchemaValidation_Failed_Files” with read, write and execute permissions
+A folder under name “ToBeProcessed _Files” with read, write and execute permissions
+A folder under name “Successfully_Processed _Files” with read, write and execute permissions
+A folder under name “BusinessValidation_Failed_Files” with read, write and execute permissions
