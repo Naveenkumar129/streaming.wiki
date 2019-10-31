@@ -1,2 +1,8 @@
 Welcome to the streaming wiki!
-test
+
+
+I have tested for  xml size of 188 MB and I was able to place the file in SFTP server successfully .
+Could you please provide further assistance in the following points .
+
+1.Could you please give access to WINSCP , so that I can see file are placed in right folder or not .
+        2. SOAP UI doesn’t support for attaching file size greater than 200MB .   Could you please suggest alternative .
