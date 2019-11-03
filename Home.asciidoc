@@ -1,25 +1,52 @@
-1.	ICAP Host Type 
-2.	Select which type of ICAP host to use for the antivirus scan.
-
-Clam : Clam AV ICAP Server 
-Symantec : Symantec Scan Engine ICAP 
-Trend Micro : Trend Micro InterScan WebProtect for ICAP 
-Webwasher : Webwasher ICAP Server 
-Custom : Custom ICAP client 
-
-3.	Remote Host Name 
-The host name of the Virus Scanner.
-
-4.	Remote Port 
-Remote port of the Virus Scanner.
-
-5.	Remote URI 
-URI of the Virus Scanner.
-
-
-6.	Antivirus Policy 
-Virus handling policy
-
-Log : Log but do not strip attachment or reject policy. 
-Reject : Reject message 
-Strip : Strip offending attachment 
+ftpcall1.xsl
+<<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+xmlns:dpfl="http://www.ibm.com/xmlns/prod/dp/filelist"
+xmlns:xs="http://www.w3.org/2001/XMLSchema"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:dp="http://www.datapower.com/extensions" extension-element-prefixes="dp"
+version="1.0">
+<xsl:output method="text"/>
+<xsl:template match="/">
+<xsl:variable name="ftp-get-url"
+select="'sftp://raju:sarasu10@192.168.1.158:22/home/bandaru/DPFILES/'"/>
+<xsl:variable name="response">
+<dp:url-open target="{$ftp-get-url}"></dp:url-open>
+</xsl:variable>
+<xsl:for-each select="$response/dpfl:list/dpfl:file">
+<xsl:if test="@type != 'directory'">
+<xsl:variable name="fileName">
+<xsl:value-of select="text()"/>
+</xsl:variable>
+<html><body><p><xsl:value-of select="$fileName"/></p></body></html>
+<!-- <xsl:variable name="sftpurl1"
+select="concat('sftp://raju:sarasu10@192.168.1.158:22/home/bandaru/DPFILES/',$fileN
+ame,'?Type=bin')"/>
+<xsl:variable name="binaryResponse">
+<dp:url-open target="{$sftpurl1}" response="binaryNode"/>
+</xsl:variable>
+<xsl:variable name="encodedData"
+select="dp:binary-encode($binaryResponse/result/binary)"/>
+<xsl:variable name="raw" select="dp:decode($encodedData,'base-64')"/>
+<xsl:value-of select="$raw"/>
+<xsl:variable name="sftpurl2"
+select="concat('sftp://raju:sarasu10@192.168.1.158:22/home/db2inst1/Documents/',$fil
+eName)"/>
+<dp:url-open target="{$sftpurl2}"
+response="ignore">
+<xsl:copy-of select="$raw"/>
+</dp:url-open> -->
+</xsl:if>
+</xsl:for-each>
+</xsl:template>
+</xsl:stylesheet>
+By using url open concept in xsl i completed this task . In sftp server i am had two
+folders on for retrieving the files and its content and another folder for transfering files.
+Example :
+/home/bandaru/DPFILES/ ----->getting files and content from sftp server.
+/home/db2inst1/Documents/ ----destination location in sftp server.
+In datapower i am provided the scheduler for repeatedly execute the rule at certain time
+limit.
+In side of xml manager → on the top select the Scheduled Processing Policy Rule →
+select the rule of our service and set time limit in seconds.
+Results images
