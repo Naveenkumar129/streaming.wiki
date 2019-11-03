@@ -1,8 +1,31 @@
-Welcome to the streaming wiki!
+<xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:dp="http://www.datapower.com/extensions"
+  extension-element-prefixes="dp"
+>
+  <xsl:output omit-xml-declaration="yes" />
+    
+  <xsl:template match="/">
+    <dp:set-variable name="'var://service/routing-url'"
+      value="concat('ftp://stammw:thatIsWhatYouWantToKnow@9.152.201.79/ftp-out',dp:variable('var://service/URI'))"
+    />
+  </xsl:template>
+ 
+</xsl:stylesheet>
 
 
-I have tested for  xml size of 188 MB and I was able to place the file in SFTP server successfully .
-Could you please provide further assistance in the following points .
 
-1.Could you please give access to WINSCP , so that I can see file are placed in right folder or not .
-        2. SOAP UI doesn’t support for attaching file size greater than 200MB .   Could you please suggest alternative .
+ I started a FTP service on my laptop and used below stylesheet in this service:
+
+MPGW
+request type Non-XML
+response type Non-XML
+HTTP FSH
+dynamic backend
+policy with
+match all
+NULL--Transform--NULL
+INPUT--RESULT--OUTPUT
+
+
+http://www.condast.de/inflating-compressed-xml-with-datapower/
