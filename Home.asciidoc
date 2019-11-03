@@ -1,1 +1,25 @@
-fd
+1.	ICAP Host Type 
+2.	Select which type of ICAP host to use for the antivirus scan.
+
+Clam : Clam AV ICAP Server 
+Symantec : Symantec Scan Engine ICAP 
+Trend Micro : Trend Micro InterScan WebProtect for ICAP 
+Webwasher : Webwasher ICAP Server 
+Custom : Custom ICAP client 
+
+3.	Remote Host Name 
+The host name of the Virus Scanner.
+
+4.	Remote Port 
+Remote port of the Virus Scanner.
+
+5.	Remote URI 
+URI of the Virus Scanner.
+
+
+6.	Antivirus Policy 
+Virus handling policy
+
+Log : Log but do not strip attachment or reject policy. 
+Reject : Reject message 
+Strip : Strip offending attachment 
