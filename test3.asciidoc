@@ -1,1 +1,52 @@
-f
+<xsl:stylesheet  extension-element-prefixes="dp" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:dp="http://www.datapower.com/extensions"
+    xmlns:brtwre="http://ppa.com/xmls"   xmlns:func="http://exslt.org/functions"  exclude-result-prefixes="func " version="1.0"
+    >
+    <xsl:output omit-xml-declaration="yes" indent="yes"/>
+    <xsl:import href="/G:/ALL-MB-wipro.Docs/IIB/IIB%2010%20%202019/JULY%202019%20Code/Brightware%202019/PPA/xsl%20test/func.xslfunc.xsl"/>
+    <xsl:template match="/">
+        
+        <!-- 1. first need to get the attachment data and store into varaible, you can use variable to generate the new file and store it in to temp folder -->
+        <xsl:variable name="attachment" select="soapenv:Envelope/soapenv:Body/ns1:UploadMsgRq/ns2:Attachment" />
+        <!-- 2. Unzip the attached file -->
+        
+        <xsl:variable name="file">
+            <xsl:choose>
+                <xsl:when test="soapenv:Envelope/soapenv:Body/ns1:UploadMsgRq/ns2:FileType = 'GZ'">
+                    <xsl:value-of select="dp:inflate($attachment/text())" />
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:value-of select="dp:decode($attachment,'base-64')"/>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
+        
+        
+        <xsl:value-of select="dp:decode($base64,'base-64')"/>
+        
+       <!-- <xsl:variable name="data1" select=""dp:decode($base64,'base-64')""/>-->
+        <!-- 3. Parse the file -->
+        
+        <xsl:variable name="decodedAttachment">
+            <dp:parse select="$file" />
+        </xsl:variable>
+        
+        <!-- 4. As per service name, you have to select the schema validation as per the required XSD -->
+        
+        <xsl:choose>
+            <xsl:when test="$serviceType='BLRCRQ'">
+                <xsl:variable name="myschema" select="'local://SchemaLib//BillerReconUpload.xsd'"/>
+                <xsl:variable name="result">
+                    <xsl:copy-of select="dp:schema-validate($myschema,$decodedAttachment)"/>
+                </xsl:variable>
+            </xsl:when>
+        </xsl:choose>
+        <!-- 5. Write the file at desired location: -->
+        
+        <xsl:variable name="NFSWriteResult">
+            <xsl:copy-of select="brtwre:writeXMLFile($dpconfig:InBoundNFSPath , $fileName, $decodedAttachment)" />
+        </xsl:variable>
+    </xsl:template>
+
+</xsl:stylesheet>     
+     
+  
